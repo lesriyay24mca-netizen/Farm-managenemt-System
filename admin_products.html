@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Products | Paddy Management</title>
+<link rel="stylesheet" href="style/main.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="logo">🌾 Admin Panel</div>
+    <nav>
+      <ul>
+        <li><a href="admin.html">Dashboard</a></li>
+        <li><a href="admin_order.html">View Orders</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <section class="admin-panel">
+      <h2>Add New Product</h2>
+      <form id="productForm">
+        <input type="text" id="productName" placeholder="Product Name" required />
+        <input type="number" id="productPrice" placeholder="Price (Rs)" required />
+        <input type="text" id="productWeight" placeholder="Weight (e.g. 10Kgs)" required />
+        <label for="productImageFile">Upload Product Image</label>
+        <input type="file" id="productImageFile" accept="image/*" required />
+        <img id="imagePreview" style="max-width: 120px; margin-top: 10px; display: none;" />
+        <button type="submit">Add Product</button>
+      </form>
+
+      <h2>Existing Products</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Weight</th>
+            <th>Image</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Paddy Management. Admin Panel.</p>
+  </footer>
+
+  <script src="script/admin.js"></script>
+</body>
+</html>

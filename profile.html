@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Profile | Paddy Management</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f1f8e9;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #2e7d32;
+      color: white;
+      padding: 30px 20px;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 1.5em;
+    }
+
+    .sidebar button {
+      display: block;
+      width: 100%;
+      margin-bottom: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1em;
+      text-align: left;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .sidebar button:hover {
+      text-decoration: underline;
+    }
+
+    .content {
+      flex: 1;
+      padding: 40px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h1 {
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1em;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .order {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .logout-btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background-color: #1b5e20;
+    }
+  </style>
+
+  <!-- ✅ Login Check -->
+  <script>
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!user) {
+      alert("Please log in to view your profile.");
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ✅ Sidebar Navigation -->
+  <div class="sidebar">
+    <h2>Profile</h2>
+    <button onclick="showSection('profile')">👤 Profile</button>
+    <button onclick="showSection('orders')">📦 Orders</button>
+    <button onclick="showSection('settings')">⚙️ Settings</button>
+    <button onclick="showSection('help')">🛠️ Help</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- ✅ Main Content -->
+  <div class="content">
+    <!-- Profile Section -->
+    <div id="profile" class="section active">
+      <h1>👤 Customer Profile</h1>
+      <div id="profileInfo"></div>
+    </div>
+
+    <!-- Orders Section -->
+    <div id="orders" class="section">
+      <h1>📦 My Orders</h1>
+      <div id="orderList"></div>
+    </div>
+
+    <!-- Settings Section -->
+    <div id="settings" class="section">
+      <h1>⚙️ Settings</h1>
+      <p>You can manage your account settings from here.</p>
+      <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+    </div>
+
+    <!-- Help Section -->
+    <div id="help" class="section">
+      <h1>🛠️ Help & Support</h1>
+      <p>If you need assistance, contact us:</p>
+      <ul>
+        <li><strong>Email:</strong> support@paddymanagement.com</li>
+        <li><strong>Phone:</strong> +91 98765 43210</li>
+        <li><strong>Hours:</strong> Mon–Sat, 9am to 6pm</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ✅ Script for Dynamic Sections and Data -->
+  <script>
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    // Show profile info
+    const profileInfo = document.getElementById("profileInfo");
+    profileInfo.innerHTML = `
+      <p><strong>Name:</strong> ${user.name || user.username}</p>
+      <p><strong>Email:</strong> ${user.email || "Not provided"}</p>
+    `;
+
+    // Show orders
+    const orderList = document.getElementById("orderList");
+    const userOrders = orders.filter(o => o.email === user.email);
+    if (userOrders.length === 0) {
+      orderList.innerHTML = `<p>No orders found.</p>`;
+    } else {
+      userOrders.forEach(order => {
+        orderList.innerHTML += `
+          <div class="order">
+            <p><strong>Date:</strong> ${order.date}</p>
+            <p><strong>Items:</strong></p>
+            <ul>
+              ${order.cart.map(item => `<li>${item.productName} × ${item.qty} (Rs.${item.price})</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      });
+    }
+
+    // Section toggle
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("You have been logged out.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
